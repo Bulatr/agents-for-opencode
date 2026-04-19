@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "local_ai": {
+      "name": "Local AI",
+      "npm": "@ai-sdk/openai-compatible",
+      "models": {
+        "qwen/qwen3.6-35b-a3b": {
+          "name": "qwen/qwen3.6-35b-a3b"
+        },
+        "qwen/qwen3.5-9b": {
+          "name": "qwen/qwen3.5-9b"
+        }
+      },
+      "options": {
+        "baseURL": "http://192.168.0.110:1234/v1"
+      }
+    }
+  },
+  "mcp": {
+    "TestSprite": {
+      "type": "local",
+      "command": ["npx", "-y", "@testsprite/testsprite-mcp@latest"],
+      "enabled": true,
+      "environment": {
+        "API_KEY": "sk-user-KoIWjRSLM9ik4PZzW3WvvM4Rnl3KTtDwypHpGyvf4DTbl2TmRKSNibPh_UVFcaYG4iANyNbaONnNYPwL5orLINZLnU77mIe6d62fwkbAeridL-qPnRSCWQFDLgKBIoZA1o8"
+      }
+    }
+  }
+}
