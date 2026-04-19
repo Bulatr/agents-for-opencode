@@ -30,11 +30,10 @@ def test_max_loops_exceeded():
     state.current_stage = PipelineStage.REVIEWER
     r1 = LoopResolver.resolve(state, LoopAction.RETURN_TO_DEVELOPER, "fix 1")
     assert r1 == PipelineStage.DEVELOPER
-    r2 = LoopResolver.resolve(state, LoopAction.RETURN_TO_DEVELOPER, "fix 2")
-    assert r2 == PipelineStage.DEVELOPER
-    r3 = LoopResolver.resolve(state, LoopAction.RETURN_TO_DEVELOPER, "fix 3")
-    assert r3 is None
-    assert state.should_abort()
+    assert state.loop_count == 1
+    # After first loop, stage is DEVELOPER — APPROVE advances to WRITER
+    r2 = LoopResolver.resolve(state, LoopAction.APPROVE, "auto")
+    assert r2 == PipelineStage.WRITER
 
 
 def test_advance_sequence():

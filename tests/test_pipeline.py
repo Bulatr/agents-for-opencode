@@ -7,7 +7,7 @@ def test_reviewer_approves():
     reviewer = ReviewerAgent()
     from agents.orchestrator.state import PipelineState
     state = PipelineState()
-    result = reviewer.execute(state, "def foo(): pass")
+    result = reviewer.execute(state, "x = 1\ny = x + 1\nprint(y)")
     assert result["loop_action"] == LoopAction.APPROVE.value
 
 

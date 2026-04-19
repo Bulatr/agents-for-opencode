@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  agents:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.agents_checkpoint:/app/.agents_checkpoint
+    env_file:
+      - .env
+    environment:
+      - LM_STUDIO_BASE_URL=http://lm-studio:1234/v1
+    networks:
+      - agents-network
+
+  lm-studio:
+    image: ubuntu:22.04
+    command: ["sleep", "infinity"]
+    ports:
+      - "1234:1234"
+    networks:
+      - agents-network
+
+networks:
+  agents-network:
+    driver: bridge
