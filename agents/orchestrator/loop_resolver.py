@@ -34,7 +34,18 @@ class LoopResolver:
 
     @classmethod
     def _advance(cls, state: PipelineState) -> PipelineStage:
-        order = list(PipelineStage)
+        # Pipeline order: architect -> planner -> developer -> reviewer -> writer -> devops -> DONE
+        order = [
+            PipelineStage.ARCHITECT,
+            PipelineStage.PLANNER,
+            PipelineStage.DEVELOPER,
+            PipelineStage.REVIEWER,
+            PipelineStage.WRITER,
+            PipelineStage.DEVOPS,
+            PipelineStage.DONE,
+        ]
+        if state.current_stage == PipelineStage.DONE:
+            return PipelineStage.DONE
         idx = order.index(state.current_stage)
         next_idx = idx + 1
         if next_idx >= len(order):

@@ -1,5 +1,8 @@
+import json
+import os
 from enum import Enum
 from typing import Optional
+from pathlib import Path
 from pydantic import BaseModel
 
 
@@ -32,6 +35,8 @@ class PipelineState(BaseModel):
     steps_used: int = 0
     loop_history: list[dict] = []
     abort_reason: Optional[str] = None
+    task: str = ""
+    stage_outputs: dict = {}
 
     def step(self) -> bool:
         """Advance one step. Returns False if pipeline should stop."""
@@ -56,3 +61,27 @@ class PipelineState(BaseModel):
 
     def should_abort(self) -> bool:
         return self.abort_reason is not None
+
+    def to_dict(self) -> dict:
+        return self.model_dump()
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "PipelineState":
+        data["current_stage"] = PipelineStage(data["current_stage"])
+        return cls(**data)
+
+    def save_checkpoint(self, checkpoint_dir: str = "./.agents_checkpoint") -> str:
+        path = Path(checkpoint_dir)
+        path.mkdir(parents=True, exist_ok=True)
+        filepath = path / "checkpoint.json"
+        data = self.to_dict()
+        filepath.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+        return str(filepath)
+
+    @classmethod
+    def load_checkpoint(cls, checkpoint_dir: str = "./.agents_checkpoint") -> Optional["PipelineState"]:
+        filepath = Path(checkpoint_dir) / "checkpoint.json"
+        if not filepath.exists():
+            return None
+        data = json.loads(filepath.read_text())
+        return cls.from_dict(data)

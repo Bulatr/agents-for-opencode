@@ -127,8 +127,16 @@
       - AI-интеграции
       - API-first
 
-7. WRITER (Ведение документации)
-description: Documentation writer
+      RAG: Используй RAG для поиска в базе знаний
+      tools:
+        - search_knowledge
+        - add_knowledge
+        - get_memory_stats
+
+
+7. WRITER
+- name: writer
+    description: Documentation writer
     prompt: |
       Ты Строго ведешь документацию кода проекта.
 
